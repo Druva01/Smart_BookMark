@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const createSupabaseServerClient = async (): Promise<SupabaseClient> => {
@@ -13,11 +13,11 @@ export const createSupabaseServerClient = async (): Promise<SupabaseClient> => {
         get(name: string) {
           return cookieStore.get(name)?.value;
         },
-        set(name: string, value: string, options: CookieOptions) {
-          cookieStore.set({ name, value, ...options });
+        set() {
+          // Cookie mutations are handled in middleware.ts
         },
-        remove(name: string, options: CookieOptions) {
-          cookieStore.set({ name, value: "", ...options, maxAge: 0 });
+        remove() {
+          // Cookie mutations are handled in middleware.ts
         },
       },
     }
