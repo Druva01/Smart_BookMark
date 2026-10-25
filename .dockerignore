@@ -1,0 +1,14 @@
+# Never copy local env files or VCS history into the build context.
+# Supabase config arrives via --build-arg (see Dockerfile).
+.env*
+.git
+.github
+
+node_modules
+.next
+out
+
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+*.md
